@@ -4,273 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10151f">
-<title>Series Explorer | اكتشف المسلسلات</title>
+<title>Series Explorer | كتالوج المسلسلات</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #10151f;
-  --panel: #191f2b;
-  --panel2: #202838;
-  --text: #f4f6fb;
-  --muted: #9ba8bb;
-  --accent: #62d5bd;
-  --border: #30394a;
+:root{
+  color-scheme:dark;
+  --bg:#0e131b; --panel:#171e29; --panel2:#1f2735;
+  --text:#f2f5fa; --muted:#93a1b5; --accent:#5fd3bb; --accent-dim:#23423c;
+  --border:#2b3546; --warn:#e2b356;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1240px,94%);margin:auto}
+header{border-bottom:1px solid var(--border);background:#111823;position:sticky;top:0;z-index:10}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;font-weight:800}
+.brand span{color:var(--accent)}
+.stamp{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:5px 10px;border-radius:20px}
+.hero{padding:30px 0 18px}
+.hero h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px}
+.hero p{color:var(--muted);line-height:1.8;margin:0;max-width:620px;font-size:14px}
+.searchbox{display:flex;gap:9px;margin-top:20px;max-width:720px}
+.searchbox input{
+  flex:1;min-width:0;background:var(--panel);color:var(--text);
+  border:1px solid var(--border);border-radius:11px;padding:14px;outline:none
 }
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-.container { width: min(1200px, 94%); margin: auto; }
-header {
-  border-bottom: 1px solid var(--border);
-  background: #131a26;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+.searchbox input:focus{border-color:var(--accent)}
+.primary{background:var(--accent);color:#0d1f1c;border:0;border-radius:11px;padding:0 22px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.stat{background:var(--panel);border:1px solid var(--border);padding:13px;border-radius:12px}
+.stat strong{display:block;font-size:21px}
+.stat span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;padding-bottom:40px}
+.filters{align-self:start;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;position:sticky;top:78px}
+.filters h2{font-size:15px;margin:0 0 14px;color:var(--muted);font-weight:700}
+.field{margin-bottom:14px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field select,.field input{
+  width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;padding:9px
 }
-.nav {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.reset{width:100%;padding:10px;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:8px;font-size:13px}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.results-head h2{margin:0;font-size:18px}
+.results-head span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:#4b7d76}
+.poster{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--panel2);display:block}
+.poster-placeholder{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,#26323f,#171f29);color:var(--accent);font-weight:800}
+.card-body{padding:10px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:14px;margin:0;line-height:1.6}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.badge{font-size:10px;padding:2px 6px;border-radius:5px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.badge.genre{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-dim)}
+.meta{color:var(--muted);font-size:11px;line-height:1.7;margin-top:auto}
+.card-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.card-actions a{
+  flex:1;text-align:center;text-decoration:none;color:var(--accent);
+  background:var(--accent-dim);padding:7px 4px;border-radius:6px;font-size:11px;font-weight:700
 }
-.brand { font-size: 21px; font-weight: 800; }
-.brand span { color: var(--accent); }
-.badge {
-  color: var(--accent);
-  border: 1px solid #315b57;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+.notice{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:18px;border-radius:12px;line-height:1.9}
+.notice strong{color:var(--text)}
+.empty{display:none;text-align:center;padding:36px 12px;color:var(--muted)}
+.more{display:none;width:100%;margin:18px 0 0;padding:13px;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;font-weight:700}
+footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:11px;line-height:1.9}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}
+  .filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .filters h2{grid-column:1/-1;margin:0}
+  .field{margin:0}
+  .reset{align-self:end}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card h3{font-size:13px}
 }
-.hero { padding: 38px 0 24px; }
-.eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; }
-h1 { font-size: clamp(28px, 5vw, 43px); margin: 10px 0; }
-.hero p { color: var(--muted); line-height: 1.9; max-width: 650px; }
-.searchbox {
-  display: flex;
-  gap: 10px;
-  margin-top: 24px;
-}
-.searchbox input {
-  min-width: 0;
-  flex: 1;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px;
-  outline: none;
-}
-.searchbox input:focus { border-color: var(--accent); }
-.primary {
-  background: var(--accent);
-  color: #10201e;
-  border: 0;
-  border-radius: 12px;
-  padding: 0 20px;
-  font-weight: 800;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 10px 0 28px;
-}
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 15px;
-  border-radius: 14px;
-}
-.stat strong { display: block; font-size: 23px; }
-.stat span { color: var(--muted); font-size: 12px; }
-.layout {
-  display: grid;
-  grid-template-columns: 235px minmax(0, 1fr);
-  gap: 22px;
-  padding-bottom: 45px;
-}
-.filters {
-  align-self: start;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-}
-.filters h2 { font-size: 17px; margin: 0 0 18px; }
-.field { margin-bottom: 17px; }
-.field label {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-.field select, .field input {
-  width: 100%;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 11px;
-}
-.reset {
-  width: 100%;
-  padding: 11px;
-  color: var(--text);
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-}
-.results-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.results-head h2 { margin: 0; font-size: 20px; }
-.results-head span { color: var(--muted); font-size: 13px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-.card {
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  min-width: 0;
-  transition: transform .15s, border-color .15s;
-}
-.card:hover { transform: translateY(-3px); border-color: #547c7a; }
-.poster {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--panel2);
-  display: block;
-  object-fit: cover;
-}
-.poster-placeholder {
-  aspect-ratio: 16 / 10;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #263549, #17212d);
-  color: var(--accent);
-  font-size: 28px;
-  font-weight: 800;
-}
-.card-body { padding: 12px; }
-.card h3 { font-size: 15px; margin: 0 0 8px; line-height: 1.7; }
-.meta { color: var(--muted); font-size: 12px; line-height: 1.8; }
-.card-actions { margin-top: 12px; }
-.card-actions a {
-  display: block;
-  text-decoration: none;
-  text-align: center;
-  color: var(--accent);
-  background: #203832;
-  padding: 9px;
-  border-radius: 8px;
-  font-size: 13px;
-}
-.notice {
-  background: #202838;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 20px;
-  border-radius: 13px;
-  line-height: 1.9;
-}
-.notice strong { color: var(--text); }
-.empty {
-  display: none;
-  text-align: center;
-  padding: 40px 15px;
-  color: var(--muted);
-}
-footer {
-  border-top: 1px solid var(--border);
-  padding: 22px 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-@media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
-  .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-  .filters h2 { grid-column: 1 / -1; margin-bottom: 0; }
-  .field { margin: 0; }
-  .reset { align-self: end; }
-  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-  .card-body { padding: 10px; }
-  .card h3 { font-size: 13px; }
-}
-@media (max-width: 380px) {
-  .badge { display: none; }
-  .searchbox { flex-direction: column; }
-  .primary { padding: 12px; }
-  .stats { gap: 7px; }
-  .stat { padding: 10px; }
-  .stat strong { font-size: 19px; }
-  .filters { grid-template-columns: 1fr; }
-}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.searchbox{flex-direction:column}.primary{padding:12px}}
 </style>
 </head>
 <body>
 <header>
   <div class="container nav">
     <div class="brand">Series <span>Explorer</span></div>
-    <div class="badge">كتالوج المسلسلات</div>
+    <div class="stamp" id="stamp">جارٍ التحميل…</div>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <div class="eyebrow">اكتشف عملك القادم</div>
-    <h1>كل المسلسلات في مكان واحد</h1>
+    <h1>كتالوج المسلسلات</h1>
     <p>
-      ابحث بجزء من اسم المسلسل، واستكشف النتائج حسب التصنيف وسنة الإنتاج.
-      الكتالوج في هذه النسخة التجريبية جاهز لربط بيانات المسلسلات الفعلية.
+      كل مسلسل في صفحة واحدة: النوع، بلد الإنتاج، اللغة، عدد الحلقات، وتاريخ آخر حلقة.
+      البحث بيشتغل بالعربي والإنجليزي وبأي جزء من الاسم.
     </p>
     <form class="searchbox" id="searchForm">
-      <input id="search" type="search"
-        placeholder="اكتب اسم المسلسل بالعربي أو الإنجليزي..."
-        aria-label="ابحث عن مسلسل">
+      <input id="search" type="search" placeholder="ابحث باسم المسلسل…" aria-label="ابحث عن مسلسل">
       <button class="primary" type="submit">بحث</button>
     </form>
   </section>
 
   <section class="stats" aria-label="إحصائيات الكتالوج">
-    <div class="stat"><strong id="seriesCount">0</strong><span>مسلسل في البيانات المحملة</span></div>
-    <div class="stat"><strong id="episodeCount">0</strong><span>حلقة في البيانات المحملة</span></div>
-    <div class="stat"><strong id="updated">—</strong><span>آخر تحديث للكتالوج</span></div>
+    <div class="stat"><strong id="seriesCount">0</strong><span>مسلسل</span></div>
+    <div class="stat"><strong id="episodeCount">0</strong><span>حلقة مفهرسة</span></div>
+    <div class="stat"><strong id="updated">—</strong><span>آخر تحديث للبيانات</span></div>
   </section>
 
   <section class="layout">
     <aside class="filters">
-      <h2>تصفية النتائج</h2>
+      <h2>تصفية</h2>
       <div class="field">
-        <label for="genre">التصنيف</label>
-        <select id="genre"><option value="">كل التصنيفات</option></select>
+        <label for="genre">النوع</label>
+        <select id="genre"><option value="">كل الأنواع</option></select>
       </div>
       <div class="field">
-        <label for="year">سنة الإنتاج</label>
-        <select id="year"><option value="">كل السنوات</option></select>
+        <label for="country">بلد الإنتاج</label>
+        <select id="country"><option value="">كل البلدان</option></select>
       </div>
       <div class="field">
-        <label for="sort">ترتيب النتائج</label>
+        <label for="audio">اللغة</label>
+        <select id="audio"><option value="">كل اللغات</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">الترتيب</label>
         <select id="sort">
-          <option value="recent">الأحدث إضافة</option>
-          <option value="name">الاسم أبجديًا</option>
+          <option value="recent">الأحدث (آخر حلقة)</option>
           <option value="episodes">الأكثر حلقات</option>
+          <option value="name">الاسم أبجديًا</option>
         </select>
       </div>
       <button class="reset" id="reset" type="button">مسح الفلاتر</button>
@@ -278,153 +138,199 @@ footer {
 
     <section>
       <div class="results-head">
-        <h2>المسلسلات</h2>
-        <span id="resultCount">0 نتيجة</span>
+        <h2>النتائج</h2>
+        <span id="resultCount">—</span>
       </div>
-
-      <div class="notice" id="loading">
-        <strong>الكتالوج جاهز للربط بالبيانات</strong><br>
-        لم يتم تحميل قائمة المسلسلات بعد. ستظهر هنا المسلسلات الفعلية بعد إضافة ملف البيانات وربطه بالموقع.
-      </div>
-
+      <div class="notice" id="loading"><strong>جارٍ تحميل الكتالوج…</strong></div>
       <div class="grid" id="grid"></div>
-      <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.</div>
+      <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة تانية أو امسح الفلاتر.</div>
+      <button class="more" id="more" type="button">عرض المزيد</button>
     </section>
   </section>
 </main>
 
 <footer>
   <div class="container">
-    Series Explorer — كتالوج مستقل لتنظيم بيانات المسلسلات وروابط صفحاتها الأصلية.
-    هذا الموقع لا يستضيف حلقات الفيديو.
+    Series Explorer — فهرس مستقل لبيانات المسلسلات وروابط صفحاتها على المصدر.
+    الموقع لا يستضيف أي فيديو، والبيانات كلها مأخوذة من وصف الحلقات المنشور على المصدر.
   </div>
 </footer>
 
 <script>
-const state = {
-  series: [],
-  episodes: [],
-  loaded: false
-};
+"use strict";
+
+const PAGE_SIZE = 60;
+const state = { series: [], filtered: [], shown: 0, loaded: false };
 
 const $ = id => document.getElementById(id);
 
 function normalize(value) {
   return String(value || "")
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[أإآ]/g, "ا")
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
-    .replace(/[ًٌٍَُِّْـ]/g, "")
+    .replace(/ة/g, "ه")
+    .replace(/[ؤئ]/g, "و")
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[^\w\u0600-\u06FF]+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
 }
 
-function buildFilters() {
-  const genres = [...new Set(state.series.flatMap(s => s.genres || []))].sort();
-  const years = [...new Set(state.series.map(s => s.year).filter(Boolean))].sort((a,b) => b-a);
-
-  $("genre").innerHTML = '<option value="">كل التصنيفات</option>' +
-    genres.map(g => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join("");
-
-  $("year").innerHTML = '<option value="">كل السنوات</option>' +
-    years.map(y => `<option value="${escapeHTML(y)}">${escapeHTML(y)}</option>`).join("");
+function arabicDate(iso) {
+  if (!iso) return "";
+  const parts = String(iso).split("-");
+  if (parts.length !== 3) return iso;
+  return `${Number(parts[2])}/${Number(parts[1])}/${parts[0]}`;
 }
 
-function render() {
+function fillSelect(element, values, allLabel) {
+  const current = element.value;
+  element.innerHTML = `<option value="">${allLabel}</option>` +
+    values.map(v => `<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join("");
+  if (values.includes(current)) element.value = current;
+}
+
+function buildFilters() {
+  const genres = new Map();
+  const countries = new Map();
+  const audios = new Map();
+
+  for (const item of state.series) {
+    if (item.genre && item.genre !== "غير محدد") {
+      genres.set(item.genre, (genres.get(item.genre) || 0) + 1);
+    }
+    if (item.country) countries.set(item.country, (countries.get(item.country) || 0) + 1);
+    for (const audio of item.audio || []) audios.set(audio, (audios.get(audio) || 0) + 1);
+  }
+
+  const byCount = map => [...map.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  fillSelect($("genre"), byCount(genres), "كل الأنواع");
+  fillSelect($("country"), byCount(countries), "كل البلدان");
+  fillSelect($("audio"), byCount(audios), "كل اللغات");
+}
+
+function apply() {
   const query = normalize($("search").value);
   const genre = $("genre").value;
-  const year = $("year").value;
+  const country = $("country").value;
+  const audio = $("audio").value;
   const sort = $("sort").value;
 
-  let results = state.series.filter(s => {
-    const searchable = normalize([s.title, s.originalTitle, ...(s.aliases || [])].join(" "));
-    return (!query || searchable.includes(query)) &&
-      (!genre || (s.genres || []).includes(genre)) &&
-      (!year || String(s.year || "") === year);
+  state.filtered = state.series.filter(item => {
+    if (genre && item.genre !== genre) return false;
+    if (country && item.country !== country) return false;
+    if (audio && !(item.audio || []).includes(audio)) return false;
+    if (query) {
+      const haystack = normalize([item.title, ...(item.aliases || [])].join(" "));
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
   });
 
   if (sort === "name") {
-    results.sort((a,b) => a.title.localeCompare(b.title, "ar"));
+    state.filtered.sort((a, b) => a.title.localeCompare(b.title, "ar"));
   } else if (sort === "episodes") {
-    results.sort((a,b) => (b.episodeCount || 0) - (a.episodeCount || 0));
+    state.filtered.sort((a, b) => b.episodeCount - a.episodeCount);
   } else {
-    results.sort((a,b) => String(b.updated || "").localeCompare(String(a.updated || "")));
+    state.filtered.sort((a, b) => String(b.lastEpisode).localeCompare(String(a.lastEpisode)));
   }
 
-  $("grid").innerHTML = results.map(s => {
-    const title = escapeHTML(s.title || "مسلسل بدون اسم");
-    const image = s.image
-      ? `<img class="poster" src="${escapeHTML(s.image)}" alt="${title}" loading="lazy" onerror="this.outerHTML='<div class=&quot;poster-placeholder&quot;>TV</div>'">`
-      : `<div class="poster-placeholder">TV</div>`;
+  state.shown = 0;
+  $("grid").innerHTML = "";
+  $("resultCount").textContent = `${state.filtered.length.toLocaleString("ar-EG")} مسلسل`;
+  renderMore();
+}
 
-    return `<article class="card">
-      ${image}
-      <div class="card-body">
-        <h3>${title}</h3>
-        <div class="meta">
-          ${s.year ? `السنة: ${escapeHTML(s.year)}<br>` : ""}
-          ${(s.genres || []).length ? `التصنيف: ${escapeHTML(s.genres.join("، "))}<br>` : ""}
-          الحلقات: ${Number(s.episodeCount) || 0}
-        </div>
-        <div class="card-actions">
-          <a href="${escapeHTML(s.url || "#")}" target="_blank" rel="noopener noreferrer">صفحة المسلسل الأصلية</a>
-        </div>
+function card(item) {
+  const title = escapeHTML(item.title);
+  const poster = item.image
+    ? `<img class="poster" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy"
+         onerror="this.outerHTML='<div class=&quot;poster-placeholder&quot;>TV</div>'">`
+    : `<div class="poster-placeholder">TV</div>`;
+
+  const badges = [];
+  if (item.genre && item.genre !== "غير محدد") badges.push(`<span class="badge genre">${escapeHTML(item.genre)}</span>`);
+  if (item.country) badges.push(`<span class="badge">${escapeHTML(item.country)}</span>`);
+  for (const audio of item.audio || []) badges.push(`<span class="badge">${escapeHTML(audio)}</span>`);
+  if (item.season > 1) badges.push(`<span class="badge">الجزء ${item.season}</span>`);
+
+  const versions = (item.versions || []).filter(v => v.url);
+  const primary = versions[0] || { url: item.url, audio: "" };
+  const extra = versions.slice(1);
+
+  return `<article class="card">
+    ${poster}
+    <div class="card-body">
+      <h3>${title}</h3>
+      <div class="badges">${badges.join("")}</div>
+      <div class="meta">
+        ${Number(item.episodeCount).toLocaleString("ar-EG")} حلقة<br>
+        آخر حلقة: ${escapeHTML(arabicDate(item.lastEpisode))}
       </div>
-    </article>`;
-  }).join("");
+      <div class="card-actions">
+        <a href="${escapeHTML(primary.url)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHTML(primary.audio || "صفحة المسلسل")}
+        </a>
+        ${extra.map(v => `<a href="${escapeHTML(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(v.audio || "نسخة")}</a>`).join("")}
+      </div>
+    </div>
+  </article>`;
+}
 
-  $("seriesCount").textContent = state.series.length.toLocaleString("ar-EG");
-  $("episodeCount").textContent = state.episodes.length.toLocaleString("ar-EG");
-  $("resultCount").textContent = `${results.length.toLocaleString("ar-EG")} نتيجة`;
-  $("empty").style.display = state.loaded && results.length === 0 ? "block" : "none";
+function renderMore() {
+  const next = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
+  if (next.length) {
+    $("grid").insertAdjacentHTML("beforeend", next.map(card).join(""));
+    state.shown += next.length;
+  }
+  $("more").style.display = state.shown < state.filtered.length ? "block" : "none";
+  $("empty").style.display = state.loaded && state.filtered.length === 0 ? "block" : "none";
   $("loading").style.display = state.loaded ? "none" : "block";
 }
 
 async function loadCatalog() {
   try {
     const response = await fetch("./data/catalog.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Catalog not available");
-
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.series = Array.isArray(data.series) ? data.series : [];
-    state.episodes = Array.isArray(data.episodes) ? data.episodes : [];
     state.loaded = true;
 
-    $("updated").textContent = data.updatedAt
-      ? new Date(data.updatedAt).toLocaleDateString("ar-EG")
-      : "—";
+    $("seriesCount").textContent = (data.stats?.series || state.series.length).toLocaleString("ar-EG");
+    $("episodeCount").textContent = (data.stats?.episodes || 0).toLocaleString("ar-EG");
+    $("updated").textContent = data.updatedAt ? arabicDate(data.updatedAt.slice(0, 10)) : "—";
+    $("stamp").textContent = `آخر تحديث: ${data.updatedAt ? arabicDate(data.updatedAt.slice(0, 10)) : "—"}`;
 
     buildFilters();
+    apply();
   } catch (error) {
-    $("loading").innerHTML =
-      "<strong>في انتظار ملف البيانات</strong><br>" +
-      "لم يُضف ملف data/catalog.json بعد. الواجهة تعمل، وسنضيف نظام جمع البيانات في الخطوات التالية.";
+    $("loading").innerHTML = "<strong>تعذّر تحميل الكتالوج</strong><br>ملف البيانات غير متاح حاليًا. جرّب تحديث الصفحة بعد شوية.";
+    $("stamp").textContent = "بيانات غير متاحة";
   }
-  render();
 }
 
-$("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
-  render();
-});
-$("search").addEventListener("input", render);
-$("genre").addEventListener("change", render);
-$("year").addEventListener("change", render);
-$("sort").addEventListener("change", render);
+$("searchForm").addEventListener("submit", event => { event.preventDefault(); apply(); });
+$("search").addEventListener("input", apply);
+$("genre").addEventListener("change", apply);
+$("country").addEventListener("change", apply);
+$("audio").addEventListener("change", apply);
+$("sort").addEventListener("change", apply);
+$("more").addEventListener("click", renderMore);
 $("reset").addEventListener("click", () => {
   $("search").value = "";
   $("genre").value = "";
-  $("year").value = "";
+  $("country").value = "";
+  $("audio").value = "";
   $("sort").value = "recent";
-  render();
+  apply();
 });
 
 loadCatalog();
