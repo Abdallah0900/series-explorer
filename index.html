@@ -252,7 +252,7 @@ function apply() {
 function card(item) {
   const title = escapeHTML(item.title);
   const poster = item.image
-    ? `<img class="poster" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy"
+    ? `<img class="poster" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy" referrerpolicy="no-referrer"
          onerror="this.outerHTML='<div class=&quot;poster-placeholder&quot;>TV</div>'">`
     : `<div class="poster-placeholder">TV</div>`;
 
